@@ -145,6 +145,13 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 }
 
+// Check a copied release without opening another menu item or requesting access.
+if CommandLine.arguments.dropFirst().first == "--version" {
+    let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String
+    print("ChromeTopGuard " + (version ?? "unknown"))
+    exit(version == nil ? 1 : 0)
+}
+
 let app = NSApplication.shared
 let delegate = AppDelegate()
 app.setActivationPolicy(.accessory)

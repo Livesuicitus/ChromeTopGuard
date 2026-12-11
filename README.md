@@ -1,5 +1,9 @@
 # ChromeTopGuard · Chrome 顶栏防误触
 
+**[下载 Mac 安装包（DMG）](https://github.com/Livesuicitus/ChromeTopGuard/releases/download/v1.0.1/ChromeTopGuard-1.0.1-universal.dmg)**　·　[版本说明与校验值](https://github.com/Livesuicitus/ChromeTopGuard/releases/tag/v1.0.1)
+
+适用于 macOS 13 及以上版本的 Apple 芯片和 Intel Mac。使用安装包无需编译。
+
 在 Mac 上使用 Chrome 全屏和侧边标签页时，鼠标擦过屏幕上沿，三个窗口按钮所在的空白栏就会弹出来，挤动地址栏。ChromeTopGuard 是一个用 Swift 编写的 macOS 菜单栏应用。它会把指针暂时停在触发区下方，让你可以直接点地址栏。
 
 | 你的操作 | 顶栏的反应 |
@@ -11,9 +15,19 @@
 
 ChromeTopGuard delays the macOS window controls in full-screen Google Chrome. Hold Control or rest the pointer at the top edge for one second to reveal them. It runs locally and requires Accessibility permission. No browser extension is needed.
 
-## 从源码安装
+## 安装
 
-需要 macOS 13 或更高版本、正式版 Google Chrome，以及带 Swift 5.7 或更新编译器的 Xcode 或 Command Line Tools。项目不依赖第三方软件包。当前提供源码，编译时会为本机架构生成一个本地签名的应用。
+1. 下载并打开 DMG，把左边的应用拖到右边的「应用程序」文件夹。复制完成后弹出磁盘映像。
+2. 从「应用程序」打开 ChromeTopGuard。它运行在菜单栏中，点击向上箭头即可查看状态。
+3. 按提示在「系统设置 → 隐私与安全性 → 辅助功能」开启 ChromeTopGuard。部分系统版本将开关列在「设备控制和数据访问」中。切换到 Chrome 原生全屏后生效。
+
+**首次打开的安全提示**　此版本使用本地临时签名，没有 Apple Developer ID 签名或 Apple 公证。macOS 可能阻止首次启动。请核实下载来源和发布页的 SHA-256。仅在你信任该应用且系统提示无法验证开发者时，可在尝试打开后按 [Apple 官方说明](https://support.apple.com/zh-cn/102445) 前往「系统设置 → 隐私与安全性」，对该应用选择「仍要打开」。如果系统报告恶意软件、应用损坏或校验不符，请停止安装。
+
+**English** · Open the DMG, drag ChromeTopGuard to Applications, eject the disk image and launch the installed app. Allow Accessibility access when prompted. This build is ad hoc signed and has not been notarized by Apple. If macOS cannot verify the developer, check the download and follow [Apple’s guidance](https://support.apple.com/102445) only if you trust the app.
+
+## 从源码构建（可选）
+
+应用本身不依赖第三方软件包。构建需要带 Swift 5.7 或更新编译器的 Xcode 或 Command Line Tools，默认生成当前 Mac 架构的应用。
 
 1. 如果还没安装开发工具，在终端运行 `xcode-select --install`，等安装完成。
 2. 在终端运行以下命令。也可以从 GitHub 下载源码 ZIP，解压后进入项目目录，从第三行开始执行。
@@ -26,8 +40,17 @@ bash build.sh
 open -R .build/ChromeTopGuard.app
 ```
 
-3. 将访达选中的 `ChromeTopGuard.app` 复制到「应用程序」或个人目录下的「应用程序」（`~/Applications`），从这个固定位置打开它。应用以菜单栏图标运行，没有主窗口。
-4. 在「系统设置 → 隐私与安全性 → 辅助功能」允许 ChromeTopGuard 控制电脑。部分系统版本将此开关列在「设备控制和数据访问」中。只有在你信任源码和构建产物时才授予这项权限。
+3. 将访达选中的 `ChromeTopGuard.app` 复制到「应用程序」或个人目录下的「应用程序」（`~/Applications`）。从固定位置启动，并按上方说明授权。
+
+### 制作通用安装包
+
+`bash build.sh universal` 会分别编译 arm64 和 x86_64，再合并并签名。只在制作 DMG 时需要额外安装 dmgbuild。以下命令在 macOS 上使用 Python 3.13 和隔离环境，产物与 SHA-256 文件写入 `.build/dist/`。
+
+```sh
+python3.13 -m venv .build/dmg-env
+.build/dmg-env/bin/python -m pip install dmgbuild==2.0.0
+DMGBUILD="$PWD/.build/dmg-env/bin/dmgbuild" bash package-dmg.sh
+```
 
 ## 日常使用
 
