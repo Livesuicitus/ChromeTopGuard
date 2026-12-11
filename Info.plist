@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleIdentifier</key><string>local.ChromeTopGuard</string>
+    <key>CFBundleName</key><string>ChromeTopGuard</string>
+    <key>CFBundleDisplayName</key><string>Chrome 顶栏防误触</string>
+    <key>CFBundleExecutable</key><string>ChromeTopGuard</string>
+    <key>CFBundlePackageType</key><string>APPL</string>
+    <key>CFBundleShortVersionString</key><string>1.0</string>
+    <key>CFBundleVersion</key><string>1</string>
+    <key>LSMinimumSystemVersion</key><string>13.0</string>
+    <key>LSUIElement</key><true/>
+    <key>LSMultipleInstancesProhibited</key><true/>
+    <key>NSAccessibilityUsageDescription</key>
+    <string>识别 Chrome 前台窗口的全屏状态，并在鼠标触顶时延迟一秒放行。</string>
+</dict>
+</plist>
